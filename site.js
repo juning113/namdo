@@ -5,18 +5,22 @@ var SITE={GA:'G-Q2SEGGMTEV',KAKAO:'https://pf.kakao.com/_cwxdkX'};
 (()=>{
 const K=SITE.KAKAO.replace(/\/(friend|chat)?\/?$/,'');SITE.chat=K?K+'/chat':'';SITE.friend=K?K+'/friend':'';
 /* 광고별 링크: 주소 뒤에 ?from=danggeun 처럼 붙이면 어디서 온 손님인지 구분 */
-const NAME={danggeun:'당근',naver:'네이버',threads:'스레드',kakao:'카톡',sms:'문자',blog:'블로그',insta:'인스타'};
+const NAME={danggeun:'당근',naver:'네이버',threads:'스레드',kakao:'카톡',sms:'문자',blog:'블로그',insta:'인스타',facebook:'페이스북'};
+/* 주소에 표시가 없으면 바로 앞 사이트를 보고 구분 */
+const REF=[[/(^|\.)(daangn|karrotmarket)\.com$/,'danggeun'],[/(^|\.)threads\.(com|net)$/,'threads'],[/(^|\.)instagram\.com$/,'insta'],[/(^|\.)(facebook\.com|fb\.com|fb\.me)$/,'facebook'],[/^(m\.)?blog\.naver\.com$/,'blog'],[/(^|\.)naver\.com$/,'naver'],[/(^|\.)(kakao\.com|daum\.net)$/,'kakao']];
 let src='';try{src=sessionStorage.getItem('src')||''}catch{}
 const q=new URLSearchParams(location.search).get('from');
 if(q&&NAME[q]){src=q;try{sessionStorage.setItem('src',q)}catch{}}
+if(!src){try{const h=new URL(document.referrer).hostname,r=REF.find(x=>x[0].test(h));if(r){src=r[1];sessionStorage.setItem('src',src)}}catch{}}
 SITE.from=NAME[src]||'';
 /* 방문 통계 */
 /* 실제 주소에서만 기록합니다. 도메인을 바꾸면 아래 주소도 바꾸세요 */
 if(!/(^|\.)xn--q20b02d70ltli\.com$/.test(location.hostname))SITE.GA='';
-let page={};
+let page={},came=0;
 const g=function(){(window.dataLayer=window.dataLayer||[]).push(arguments)};
 SITE.track=n=>{if(SITE.GA)g('event',n,page)};
-SITE.page=(title,path)=>{page={page_title:title,page_location:location.origin+path};if(SITE.GA)g('event','page_view',page)};
+SITE.page=(title,path)=>{page={page_title:title,page_location:location.origin+path+(src?'?utm_source='+src+'&utm_medium=link&utm_campaign=namdo':'')};if(SITE.GA)g('event','page_view',page);
+ if(SITE.from&&!came){came=1;let seen='';try{seen=sessionStorage.getItem('came')||'';sessionStorage.setItem('came',src)}catch{}if(seen!==src)SITE.track('들어옴_'+SITE.from)}};
 if(SITE.GA){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+SITE.GA;document.head.append(s);
  g('js',new Date());g('config',SITE.GA,{send_page_view:false,...(src?{campaign_source:src,campaign_medium:'link',campaign_name:'namdo'}:{})})}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
