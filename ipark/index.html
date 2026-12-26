@@ -213,7 +213,7 @@ function show(s){
  let k=0;document.querySelectorAll('.no').forEach(e=>{if(!e.closest('[hidden]'))e.textContent='0'+(++k)+'　 /　 '+e.dataset.t})
  put('questions',(s?[['권리금 없이 시작할 수 있나요?','기존 영업장을 인수하지 않는 첫 입점 호실을 문의해 주세요. 권리금 유무와 인테리어·시설 비용은 계약 조건에 따라 별도 확인해야 합니다.'],['음식점 입점도 가능한가요?','희망 업종을 알려주시면 해당 호실의 급배수, 배기 시설과 업종 제한 확인이 필요한 부분을 안내합니다.'],['방문 전에 어떤 준비를 하면 좋을까요?','희망 업종과 필요한 전용면적, 예산을 정해두시면 후보 점포의 위치와 분양가를 비교하기 좋습니다.']]:[['2억원대 호실은 어디인가요?','전용 69㎡ 타입 일부 호실입니다. 층과 호수에 따라 가격이 다르며 계약 가능 여부는 달라질 수 있습니다.'],['임대 목적이라면 무엇을 비교할까요?','인근 투룸의 실제 전월세 계약 사례와 관리비, 주차 조건을 비교해 보세요. 임대료와 향후 매매가격은 보장되지 않습니다.'],['방문하면 어떤 내용을 상담할 수 있나요?','두 타입의 방 배치와 수납 공간, 층별 가격 차이, 계약금과 잔금 일정 등 궁금한 조건을 중심으로 상담합니다.']]).map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join(''))
  campaign()
- put('interest',[(s?'단지 내 상가':'오피스텔')+' 전체 상담',...items.map(t=>(s?'상가 ':'오피스텔 ')+t),'오피스텔과 상가 함께 상담'].map(t=>'<option>'+t+'</option>').join(''))
+ put('interest',[s?'아이파크 상가 전체':'오피스텔 전체 상담',...items.map(t=>(s?'상가 ':'오피스텔 ')+t),'오피스텔과 상가 함께 상담'].map(t=>'<option>'+t+'</option>').join(''))
 }
 function switchTo(s){if(retail!==s){show(s);history.replaceState(null,'',s?'#shop':'#office')}window.scrollTo({top:0,behavior:'instant'})}
 $('office').onclick=()=>switchTo(false);$('shop').onclick=()=>switchTo(true)
@@ -256,12 +256,12 @@ $('booking').onsubmit=async e=>{
  e.preventDefault()
  if(Date.parse($('date').value+'T'+$('time').value+':00+09:00')<=Date.now()){put('result','현재 이후의 방문 시간을 선택해 주세요.');return}
  const form=e.currentTarget
- $('subject').value='[광주 센테니얼 아이파크] '+(retail?'단지 내 상가':'오피스텔')+' 방문예약 · '+$('interest').value
- $('seen').value=SITE.from||'직접 방문'
+ $('subject').value='[광주 센테니얼 아이파크] '+(retail?'상가':'오피스텔')+' 방문예약 · '+$('interest').value
+ $('seen').value=SITE.from||'경로 모름(검색·주소 직접 입력)'
  const data=new FormData(form)
  $('send').disabled=true;put('result','신청 내용을 전송하고 있습니다.')
  try{
- let r=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)})
+ let r=await fetch(form.action,{method:'POST',body:JSON.stringify(Object.fromEntries(data)),headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(20000)})
  if(!r.ok||!(await r.json()).success)throw Error()
  form.reset();SITE.track('방문예약_신청');put('result','예약 신청이 접수되었습니다. 담당자 연락 후 방문이 확정됩니다.')
  }catch{put('result','접수 여부를 확인할 수 없습니다. 1668-1415로 문의해 주세요.')}
