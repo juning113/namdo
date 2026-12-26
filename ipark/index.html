@@ -137,11 +137,11 @@ const today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10)
 const launch='2026-12-28'
 function campaign(day=today()){
  const early=day<launch,week=day>='2026-12-28'&&day<'2027-01-04'
- const dateText=early?'곧 오픈':week?'곧 오픈':''
+ const dateText=early?'12월 28일 오픈 예정':week?'12월 28일 오픈':''
  $('opening').hidden=retail
- put('opening',retail?'':(dateText?'<strong>'+dateText+'</strong>':'')+'<span>선착순 동·호수 지정</span>')
+ put('opening',retail?'':(dateText?'<strong>'+dateText+'</strong>':'')+'<span>선착순 옵션 무상 · 동·호수 지정</span>')
  put('reserveLink',!retail&&early?'오픈 사전예약　↗':'방문예약 신청　↗')
- put('visitText',retail?'단지 내 상가 ㅣ 블록별 위치와 입점 상담':'오피스텔 ㅣ '+(dateText?dateText+'<br>':'')+'선착순 동·호수 지정<br>방문예약만으로 호실이 확보되지는 않습니다.')
+ put('visitText',retail?'단지 내 상가 ㅣ 블록별 위치와 입점 상담':'오피스텔 ㅣ '+(dateText?dateText+'<br>':'')+'선착순 옵션 무상 · 동·호수 지정<br>무상 옵션 품목과 조건은 상담 때 안내해 드려요.<br>방문예약만으로 호실이 확보되지는 않습니다.')
  $('date').min=!retail&&early?launch:day
  if($('date').value&&$('date').value<$('date').min)$('date').value=''
 }
@@ -192,7 +192,7 @@ function recommend(n){
  $('profiles').querySelectorAll('a').forEach(a=>a.onclick=()=>{const k=Number(a.dataset.floor);choose(k);$('interest').selectedIndex=k+1})
 }
 recommend(0)
-show(location.hash==='#shop')
+show(location.hash==='#shop'||(location.hash!=='#office'&&/[?&]view=shop/.test(location.search)))
 if(!reduce&&window.IntersectionObserver){
  let observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');observer.unobserve(e.target)}}))
  document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('wait');observer.observe(el)})
