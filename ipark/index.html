@@ -165,10 +165,10 @@ function choose(i){
  $('bookType').onclick=()=>{$('interest').selectedIndex=i+1}
 }
 const today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10)
-const launch='2026-12-28'
+const launch='2026-12-27'
 function campaign(day=today()){
- const early=day<launch,week=day>='2026-12-28'&&day<'2027-01-04'
- const dateText=early?'12월 28일 오픈 예정':week?'12월 28일 오픈':''
+ const early=day<launch,week=day>=launch&&day<'2027-01-04'
+ const dateText=week?'지금 오픈':''
  $('opening').hidden=retail
  put('opening',retail?'':(dateText?'<strong>'+dateText+'</strong>':'')+'<span>선착순 옵션 무상 · 동·호수 지정</span>')
  put('reserveLink',!retail&&early?'오픈 사전예약　↗':'방문예약 신청　↗')
