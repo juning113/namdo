@@ -27,7 +27,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)
  if(h.startsWith('tel:'))SITE.track('전화_누름');
  else if(h.startsWith('sms:')){SITE.track('문자_누름');if(SITE.from&&!a.href.includes(encodeURIComponent('본 곳: ')))a.href=h+encodeURIComponent('\n본 곳: '+SITE.from)}
  else if(h.includes('pf.kakao.com'))SITE.track(a.closest('#askd')?'카톡열기_누름':h.endsWith('friend')?'카톡채널추가_누름':'카톡문의_누름');
- else if(h.includes('bunyanghouse.kr')||/^(ipark|lexian)\//.test(h))SITE.track('홈페이지가기_누름')},true);
+ else if(h.includes('bunyanghouse.kr')||/^(ipark|lexian|champions)\//.test(h))SITE.track('홈페이지가기_누름')},true);
 /* 카톡 문의: 카카오는 글을 대신 넣어줄 수 없어서, 문의 글을 복사해 두고 채팅창을 엽니다 */
 const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{}
  const x=document.createElement('textarea');x.value=t;x.readOnly=true;x.style.cssText='position:fixed;top:0;opacity:0';(document.getElementById('askd')||document.body).append(x);x.select();x.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch{}x.remove();return ok};
