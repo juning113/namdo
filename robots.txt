@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xn--q20b02d70ltli.com/sitemap.xml
