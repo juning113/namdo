@@ -57,6 +57,14 @@ section{width:min(1140px,88%);margin:auto;padding:96px 0}.pair,.fields{display:g
 <main><div class="hero"><div id="slides"></div><div class="copy"><small id="brand"></small><div id="opening" hidden></div><h1 id="title"></h1><p id="sub"></p><a id="reserveLink" class="gold" href="#visit">방문예약 신청　↗</a> <a class="line" href="#types">분양 정보 보기 ↓</a></div>
 <div class="control"><button id="prev" aria-label="이전 사진">←</button><span id="count"></span><button id="next" aria-label="다음 사진">→</button><button id="pause" aria-label="사진 자동 전환 정지">Ⅱ</button></div><span class="caption" id="caption"></span></div>
 <div class="strip" id="facts"></div>
+<style>#quick{box-sizing:border-box;width:100%;max-width:none;margin:0;word-break:keep-all;background:#fffaf0;color:#0a2123;padding:26px 6% 24px;border-bottom:1px solid #e6d9bb}#quick form{width:min(560px,100%);margin:auto;padding:0;background:none;color:inherit}#quick h2{font-size:23px;line-height:1.35;margin:0 0 4px;font-weight:750;letter-spacing:-.04em}#quick p{font-size:15px;line-height:1.5;margin:0 0 14px;opacity:1;color:#46524f}#quick .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#quick input[type=tel]{box-sizing:border-box;width:100%;min-height:54px;margin:0;padding:0 14px;border:1.5px solid #0b292a;border-radius:12px;background:#fff;color:#0a2123;font:inherit;font-size:18px}#quick .r button{min-height:54px;padding:0 20px;border-radius:12px;background:#0b292a;color:#fff;font-size:17px;font-weight:750;white-space:nowrap}#quick .r button:disabled{opacity:.55}#quick .c{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-size:14.5px}#quick .c input{width:22px;height:22px;margin:0;flex:none}#quick details{border:0;padding:0;font-size:13.5px;line-height:1.6;color:#46524f}#quick summary{min-height:32px;cursor:pointer}#quick a{text-decoration:underline}#quick #qr{margin:8px 0 0;font-weight:700;color:#0b292a}#quick #qr:empty{display:none}#quick :focus-visible{outline:3px solid #d9a441;outline-offset:2px}
+@media(max-width:360px){#quick input[type=tel]{font-size:16px;padding:0 9px}#quick .r button{padding:0 12px;font-size:16px}}@media(max-width:800px){#ev{border-radius:18px;width:calc(100% - 20px);padding:16px 16px 6px}#ev h2{font-size:20px;margin:2px 40px 10px 0}#ev .b a{min-height:48px;font-size:16px}#ev p{margin-top:9px}#ev .d{min-height:40px}#ev.off{transform:translate(-50%,calc(100% + 120px))}}</style>
+<section id="quick" aria-labelledby="qh"><form id="qf"><h2 id="qh">번호만 남겨 주세요</h2><p id="qt"></p>
+<div class="r"><input type="tel" id="qtel" required autocomplete="tel" inputmode="tel" aria-label="휴대폰 번호" placeholder="010-0000-0000" pattern="01[016789][ \-]?[0-9]{3,4}[ \-]?[0-9]{4}" title="휴대폰 번호를 입력해 주세요"><button id="qs">연락 받기</button></div>
+<input type="checkbox" id="qbot" hidden tabindex="-1">
+<label class="c"><input type="checkbox" id="qok" required> [필수] 개인정보 수집·이용 및 전송에 동의합니다.</label>
+<details><summary>개인정보 안내 보기</summary>광주 센테니얼 아이파크 분양 상담 담당자가 상담 연락을 위해 전화번호, 관심 상품, 들어온 경로를 수집합니다. 동의 후 제출하면 <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>를 통해 담당자 이메일로 전송되고 담당자의 구글 시트(Google)에 보관되며, 상담을 위해 해당 현장 담당자에게 전달될 수 있습니다. 상담 목적 달성 후 파기합니다. 동의를 거부할 수 있으며 대신 전화 상담이 가능합니다.</details>
+<p id="qr" role="status"></p></form></section>
 <nav class="jump" id="jump" aria-label="바로가기"></nav>
 <section class="why5 reveal" id="why5"><h2 id="whyTitle"></h2><ol id="whyList"></ol></section>
 <section class="pair reveal" id="place5"><div><small class="no" data-t="LOCATION"></small><h2 id="place"></h2><p id="desc"></p><div id="points"></div><a class="link" href="https://map.naver.com/p/directions/-/14124150.645,4185495.769,광주%20센테니얼%20아이파크%20현장,,SIMPLE_POI/-/car?c=14124150.645,4185495.769,17,0,0,0,dh" target="_blank" rel="noopener">네이버 지도로 현장 길찾기 ↗</a></div><figure class="siteMap"><div class="aerial"><img src="img/p1.jpg" alt="광주 유스퀘어 남쪽, 이마트 광주점 서쪽의 센테니얼 아이파크 현장"><span class="marker">광주 센테니얼 아이파크</span><span class="terminal">유스퀘어</span><span class="mart">이마트 광주점</span><span class="dept">신세계백화점</span><span class="kia">기아 광주공장</span></div><figcaption>사업지 ㅣ 광주 서구 화정동 23-26·23-27 일원<br>신세계백화점 도보 2분은 1단지 기준</figcaption></figure></section>
@@ -172,6 +180,7 @@ function campaign(day=today()){
  $('opening').hidden=retail
  put('opening',retail?'':(dateText?'<strong>'+dateText+'</strong>':'')+'<span>선착순 옵션 무상 · 동·호수 지정</span>')
  put('reserveLink',!retail&&early?'오픈 사전예약　↗':'방문예약 신청　↗')
+ put('qt',(retail?'남은 상가 호실과 가격을':'남은 호실과 가격을')+' 알려드려요. 이름은 안 적으셔도 돼요.')
  put('visitText',retail?'단지 내 상가 ㅣ 블록별 위치와 입점 상담':'오피스텔 ㅣ '+(dateText?dateText+'<br>':'')+'선착순 옵션 무상 · 동·호수 지정<br>무상 옵션 품목과 조건은 상담 때 안내해 드려요.<br>방문예약만으로 호실이 확보되지는 않습니다.')
  $('date').min=!retail&&early?launch:day
  if($('date').value&&$('date').value<$('date').min)$('date').value=''
@@ -258,6 +267,24 @@ function refreshDay(){const d=today();if(d!==campaignDay){campaignDay=d;campaign
 setInterval(refreshDay,15000)
 document.addEventListener('visibilitychange',refreshDay)
 put('time','<option value="">시간 선택</option>'+Array.from({length:9},(_,i)=>'<option>'+(10+i)+':00</option>').join(''))
+/* 번호만 남기기: 방문예약과 같은 메일·구글 시트로 갑니다. 성함 칸에 '번호만 남김'이라고 적힙니다 */
+$('qf').onsubmit=async e=>{
+ e.preventDefault()
+ if($('qbot').checked)return
+ const shop=retail,item=shop?'아이파크 상가 전체':'오피스텔 전체 상담',f=$('booking').elements
+ const row={'성함':'번호만 남김','연락처':$('qtel').value.trim(),'관심상품':item,'방문희망일':'','희망시간':'','본 곳':SITE.from||'경로 모름(검색·주소 직접 입력)','이벤트':$('evf').value,'개인정보동의':'동의'}
+ const mail={access_key:f.access_key.value,from_name:f.from_name.value,subject:'[광주 센테니얼 아이파크] '+(shop?'상가':'오피스텔')+' 번호만 남김 · 연락 요청',...row}
+ $('qs').disabled=true;put('qr','보내고 있어요.')
+ try{
+ const ok=async r=>{if(!r.ok||!(await r.json()).success)throw Error()}
+ const sent=await Promise.allSettled([
+  fetch($('booking').action,{method:'POST',body:JSON.stringify(mail),headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(20000)}).then(ok),
+  fetch(SHEET,{method:'POST',body:JSON.stringify({...row,'현장':shop?'아이파크 상가':'아이파크 오피스텔'}),signal:AbortSignal.timeout(20000)}).then(ok)])
+ if(sent.every(x=>x.status==='rejected'))throw Error()
+ $('qf').reset();SITE.track('번호남기기_신청');put('qr','접수됐어요. 확인하고 연락드릴게요.')
+ }catch{put('qr','접수됐는지 확인할 수 없어요. <a href="tel:16681415">1668-1415</a>로 전화해 주세요.')}
+ finally{$('qs').disabled=false}
+}
 const SHEET='https://script.google.com/macros/s/AKfycbyl0tk7AV7c7fY2IRvF9f4mKGIOss0lNsu8b-vUTRiVCta6N37BwNeM9zzwzZzb4HBT/exec'
 function doneBox(d){
  const v=new Date(d['방문희망일']+'T00:00:00Z'),day=(v.getUTCMonth()+1)+'월 '+v.getUTCDate()+'일 ('+'일월화수목금토'[v.getUTCDay()]+') '+d['희망시간']
@@ -291,7 +318,11 @@ $('booking').onsubmit=async e=>{
 if(SITE.friend)k.href=SITE.friend;else k.remove();
 const open=()=>{v.classList.remove('off');document.getElementById('evf').value='상품권 50만원 이벤트 봄'},close=()=>v.classList.add('off');
 let hid='';try{hid=localStorage.getItem('evHide')||''}catch{}
-if(hid!==day)setTimeout(()=>{if(!document.getElementById('booking').contains(document.activeElement)&&!document.querySelector('dialog[open]'))open()},3500);
+/* 이벤트 창: 페이지를 절반쯤 내렸을 때 한 번만, 아래 전화·카톡 버튼은 가리지 않게 그 위에 띄웁니다 */
+const seat=()=>{{const d=document.querySelector('.dock');v.style.bottom=innerHeight-d.getBoundingClientRect().top+10+'px'}};seat();addEventListener('resize',seat);
+if(hid!==day){const half=()=>{if(scrollY+innerHeight/2<document.documentElement.scrollHeight/2)return;
+ const a=document.activeElement;if((a&&a.closest('#booking,#qf'))||document.querySelector('dialog[open]'))return;
+ removeEventListener('scroll',half);open()};addEventListener('scroll',half,{passive:true})}
 q('.x').onclick=close;q('.d').onclick=()=>{try{localStorage.setItem('evHide',day)}catch{}close()};
 q('.v').onclick=()=>{SITE.track('이벤트_방문예약_누름');close()};document.getElementById('evb').onclick=open;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}</script></html>
