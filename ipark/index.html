@@ -52,22 +52,37 @@ section{width:min(1140px,88%);margin:auto;padding:96px 0}.pair,.fields{display:g
 .over dl{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;margin:0;border-top:2px solid #143435}.over dl div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid #cfcaba}.over dt{color:#5b6a66}.over dd{margin:0;font-weight:650}
 @media(max-width:800px){.jump{justify-content:flex-start;width:100%}.jump a{padding:13px 15px;font-size:15px}.why5{padding-bottom:0}.why5 ol{grid-template-columns:1fr;gap:0}.why5 li{display:grid;grid-template-columns:44px 1fr;border-top:1px solid #cfcaba;padding:14px 0}.why5 li:before{font-size:34px;grid-row:1/3}.why5 b{margin:2px 0;font-size:18.5px}.why5 span{font-size:15px}.over dl{grid-template-columns:1fr}.over dl div{grid-template-columns:96px 1fr;padding:12px 0}}
 </style>
-<a class="mapbar" href="../index.html"><span><b>광주 분양 지도</b> 다른 아파트도 한눈에 비교</span><i>지도 보기 →</i></a>
 <header><strong>광주 센테니얼 아이파크</strong><nav><button id="office">오피스텔</button><button id="shop">단지 내 상가</button></nav><a href="tel:16681415">☎ 1668-1415</a></header>
 <main><div class="hero"><div id="slides"></div><div class="copy"><small id="brand"></small><div id="opening" hidden></div><h1 id="title"></h1><p id="sub"></p><a id="reserveLink" class="gold" href="#visit">방문예약 신청　↗</a> <a class="line" href="#types">분양 정보 보기 ↓</a></div>
 <div class="control"><button id="prev" aria-label="이전 사진">←</button><span id="count"></span><button id="next" aria-label="다음 사진">→</button><button id="pause" aria-label="사진 자동 전환 정지">Ⅱ</button></div><span class="caption" id="caption"></span></div>
-<div class="strip" id="facts"></div>
+
 <style>#quick{box-sizing:border-box;width:100%;max-width:none;margin:0;word-break:keep-all;background:#fffaf0;color:#0a2123;padding:26px 6% 24px;border-bottom:1px solid #e6d9bb}#quick form{width:min(560px,100%);margin:auto;padding:0;background:none;color:inherit}#quick h2{font-size:23px;line-height:1.35;margin:0 0 4px;font-weight:750;letter-spacing:-.04em}#quick p{font-size:15px;line-height:1.5;margin:0 0 14px;opacity:1;color:#46524f}#quick .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#quick input[type=tel]{box-sizing:border-box;width:100%;min-height:54px;margin:0;padding:0 14px;border:1.5px solid #0b292a;border-radius:12px;background:#fff;color:#0a2123;font:inherit;font-size:18px}#quick .r button{min-height:54px;padding:0 20px;border-radius:12px;background:#0b292a;color:#fff;font-size:17px;font-weight:750;white-space:nowrap}#quick .r button:disabled{opacity:.55}#quick .c{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-size:14.5px}#quick .c input{width:22px;height:22px;margin:0;flex:none}#quick details{border:0;padding:0;font-size:13.5px;line-height:1.6;color:#46524f}#quick summary{min-height:32px;cursor:pointer}#quick a{text-decoration:underline}#quick #qr{margin:8px 0 0;font-weight:700;color:#0b292a}#quick #qr:empty{display:none}#quick :focus-visible{outline:3px solid #d9a441;outline-offset:2px}
 @media(max-width:360px){#quick input[type=tel]{font-size:16px;padding:0 9px}#quick .r button{padding:0 12px;font-size:16px}}</style>
+<style>
+#fold .no{display:none}[hidden]{display:none!important}
+#quick .c2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}#quick .c{margin:0;font-size:14px;letter-spacing:-.05em}#quick #qmore{min-height:44px;min-width:44px;width:auto;font-size:14px;text-decoration:underline;color:#46524f;padding:0;background:none}#quick #qinfo{font-size:13.5px;line-height:1.6}#quick #qr{color:#1b4a3f}
+#quick .r button{background:#c8371f}#quick .r button:hover{background:#ab2c17}
+.fold{border:0;padding:0;background:#ece6d8}.fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:24px 6%;min-height:60px}.fold>summary::-webkit-details-marker{display:none}.fold>summary span{font-weight:400;font-size:15px;color:#43524f;line-height:1.5}.fold>summary b{display:block;font-size:21px;color:#143435}.fold>summary:after{content:"펼치기";font-size:15px;font-weight:700;border:1.5px solid #143435;border-radius:10px;padding:9px 14px;white-space:nowrap}.fold[open]>summary:after{content:"접기"}
+.days{border:0;padding:0;margin:4px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.days legend{font-size:14px;padding:0;margin-bottom:6px}.days label{position:relative;display:block}.days input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.days span{display:grid;place-content:center;min-height:50px;border:1.5px solid #cbc4b3;background:#fff;border-radius:10px;font-size:15.5px;font-weight:650}.days input:checked+span{background:#0b292a;border-color:#0b292a;color:#fff}.days input:focus-visible+span{outline:3px solid #d9a441;outline-offset:2px}
+.more2{text-align:center;margin:0;padding:26px 6% 6px;font-size:15px}.more2 a{text-decoration:underline}
+#done .ok+h2{font-size:25px}
+@media(max-width:800px){html{scroll-padding-top:66px}
+header{height:54px;flex-wrap:nowrap;padding:0 5%}header strong{font-size:16.5px}header>a{display:none}header nav{order:0;width:auto;height:100%;gap:16px}header nav button{width:auto;font-size:15px;min-width:44px}
+.hero,.hero:has(#opening:not([hidden])){min-height:0;height:clamp(340px,calc(100svh - 306px),480px);padding:0 5% 34px;align-items:flex-end}.copy small{display:none}.copy .gold,.copy .line,.control,.caption{display:none}
+.hero #opening:not([hidden]){flex-direction:row;flex-wrap:wrap;gap:8px;margin:0 0 6px;font-size:15px}.hero #opening strong{padding:4px 9px;font-size:15px}.hero #opening span{border:0;padding:0;font-size:15.5px}
+.copy h1{font-size:min(7.9vw,40px);margin:0 0 6px}.copy #sub{min-height:0;margin:0;font-size:15px;line-height:1.5}.hero:after{background:linear-gradient(0deg,#041a1b 4%,#041a1bd9 48%,#041a1b33 85%,transparent)}
+#quick{position:relative;z-index:2;margin-top:-18px;border-radius:20px 20px 0 0;padding:14px 5% 4px}#quick h2{font-size:19px;margin:0}#quick #qt{font-size:14px;margin:0 0 8px}#quick input[type=tel],#quick .r button{min-height:50px}#quick .c2{margin-top:0}.dock a{flex:1}.dock .gold{flex:1.9;background:#c8371f;border-color:#c8371f;color:#fff;font-size:17px;font-weight:750}
+section{padding:44px 0}.fold section{padding:44px 0}}
+</style>
 <section id="quick" aria-labelledby="qh"><form id="qf"><h2 id="qh">번호만 남겨 주세요</h2><p id="qt"></p>
-<div class="r"><input type="tel" id="qtel" required autocomplete="tel" inputmode="tel" aria-label="휴대폰 번호" placeholder="010-0000-0000" pattern="01[016789][ \-]?[0-9]{3,4}[ \-]?[0-9]{4}" title="휴대폰 번호를 입력해 주세요"><button id="qs">연락 받기</button></div>
+<div class="r"><input type="tel" id="qtel" required autocomplete="tel" inputmode="tel" aria-label="휴대폰 번호" placeholder="010-0000-0000" pattern="01[016789][ \-]?[0-9]{3,4}[ \-]?[0-9]{4}" title="휴대폰 번호를 입력해 주세요"><button id="qs">상담 받기</button></div>
 <input type="checkbox" id="qbot" hidden tabindex="-1">
-<label class="c"><input type="checkbox" id="qok" required> [필수] 개인정보 수집·이용 및 전송에 동의합니다.</label>
-<details><summary>개인정보 안내 보기</summary>광주 센테니얼 아이파크 분양 상담 담당자가 상담 연락을 위해 전화번호, 관심 상품, 들어온 경로를 수집합니다. 동의 후 제출하면 <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>를 통해 담당자 이메일로 전송되고 담당자의 구글 시트(Google)에 보관되며, 상담을 위해 해당 현장 담당자에게 전달될 수 있습니다. 상담 목적 달성 후 파기합니다. 동의를 거부할 수 있으며 대신 전화 상담이 가능합니다.</details>
+<div class="c2"><label class="c"><input type="checkbox" id="qok" required> [필수] 개인정보 수집·이용 및 전송 동의</label><button type="button" id="qmore" aria-expanded="false" aria-controls="qinfo">보기</button></div>
+<p id="qinfo" hidden>광주 센테니얼 아이파크 분양 상담 담당자가 상담 연락을 위해 전화번호, 관심 상품, 들어온 경로를 수집합니다. 동의 후 제출하면 <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>를 통해 담당자 이메일로 전송되고 담당자의 구글 시트(Google)에 보관되며, 상담을 위해 해당 현장 담당자에게 전달될 수 있습니다. 상담 목적 달성 후 파기합니다. 동의를 거부할 수 있으며 대신 전화 상담이 가능합니다.</p>
 <p id="qr" role="status"></p></form></section>
-<nav class="jump" id="jump" aria-label="바로가기"></nav>
+<div class="strip" id="facts"></div>
+<nav hidden class="jump" id="jump" aria-label="바로가기"></nav>
 <section class="why5 reveal" id="why5"><h2 id="whyTitle"></h2><ol id="whyList"></ol></section>
-<section class="pair reveal" id="place5"><div><small class="no" data-t="LOCATION"></small><h2 id="place"></h2><p id="desc"></p><div id="points"></div><a class="link" href="https://map.naver.com/p/directions/-/14124150.645,4185495.769,광주%20센테니얼%20아이파크%20현장,,SIMPLE_POI/-/car?c=14124150.645,4185495.769,17,0,0,0,dh" target="_blank" rel="noopener">네이버 지도로 현장 길찾기 ↗</a></div><figure class="siteMap"><div class="aerial"><img src="img/p1.jpg" alt="광주 유스퀘어 남쪽, 이마트 광주점 서쪽의 센테니얼 아이파크 현장"><span class="marker">광주 센테니얼 아이파크</span><span class="terminal">유스퀘어</span><span class="mart">이마트 광주점</span><span class="dept">신세계백화점</span><span class="kia">기아 광주공장</span></div><figcaption>사업지 ㅣ 광주 서구 화정동 23-26·23-27 일원<br>신세계백화점 도보 2분은 1단지 기준</figcaption></figure></section>
 <section id="demand" hidden>
 <small>RETAIL　 /　 EVERYDAY LIFE</small>
 <h2>집으로 가는 길이<br>단골이 되는 길입니다.</h2>
@@ -105,7 +120,8 @@ section{width:min(1140px,88%);margin:auto;padding:96px 0}.pair,.fields{display:g
 <section class="reveal" id="inside"><small class="no" data-t="INTERIOR"></small><h2>79㎡, 눈으로 먼저 보는 집</h2>
 <div class="room"><button data-s="img/live79.jpg"><img loading="lazy" src="img/live79.jpg" alt="전용 79㎡ 거실"><span>거실</span></button><button data-s="img/dine79.jpg"><img loading="lazy" src="img/dine79.jpg" alt="전용 79㎡ 주방"><span>주방</span></button><button data-s="img/bed79.jpg"><img loading="lazy" src="img/bed79.jpg" alt="전용 79㎡ 작은방"><span>작은방</span></button></div>
 <p class="fine">전용 79㎡ 견본주택 사진입니다. 유상옵션과 전시용 가구·소품이 들어 있어 기본 마감과 다를 수 있습니다.</p></section>
-<div class="plan-wrap reveal" id="siteplan"><section><small class="no" data-t="SITE PLAN"></small><h2 id="planTitle"></h2><p id="planText"></p>
+<section class="pair reveal" id="place5"><div><small class="no" data-t="LOCATION"></small><h2 id="place"></h2><p id="desc"></p><div id="points"></div><a class="link" href="https://map.naver.com/p/directions/-/14124150.645,4185495.769,광주%20센테니얼%20아이파크%20현장,,SIMPLE_POI/-/car?c=14124150.645,4185495.769,17,0,0,0,dh" target="_blank" rel="noopener">네이버 지도로 현장 길찾기 ↗</a></div><figure class="siteMap"><div class="aerial"><img src="img/p1.jpg" alt="광주 유스퀘어 남쪽, 이마트 광주점 서쪽의 센테니얼 아이파크 현장"><span class="marker">광주 센테니얼 아이파크</span><span class="terminal">유스퀘어</span><span class="mart">이마트 광주점</span><span class="dept">신세계백화점</span><span class="kia">기아 광주공장</span></div><figcaption>사업지 ㅣ 광주 서구 화정동 23-26·23-27 일원<br>신세계백화점 도보 2분은 1단지 기준</figcaption></figure></section>
+<details class="fold" id="fold"><summary><span><b>단지 더 알아보기</b>배치도, 단지 시설, 사업개요</span></summary><div class="plan-wrap" id="siteplan"><section><small class="no" data-t="SITE PLAN"></small><h2 id="planTitle"></h2><p id="planText"></p>
 <div class="blk"><button data-x="0">2단지</button><button data-x="1">1단지</button><i>옆으로 밀어서 볼 수 있어요</i></div>
 <div class="map" id="map"><div class="in"><img src="img/plan.jpg" loading="lazy" alt="광주 센테니얼 아이파크 단지 배치도. 왼쪽이 2단지, 오른쪽이 1단지"><b class="way n">광주유스퀘어 ↑</b><b class="way e">이마트 광주점 →</b><div id="pins"></div></div></div>
 <div id="planList"></div>
@@ -113,18 +129,19 @@ section{width:min(1140px,88%);margin:auto;padding:96px 0}.pair,.fields{display:g
 <section class="reveal" id="facil"><small class="no" data-t="FACILITIES"></small><h2 id="galleryTitle"></h2><div class="fac" id="gallery"></div><p class="fine">이미지를 누르면 확대됩니다. 조감도와 투시도는 이해를 돕기 위한 자료로 실제 시공 및 입점 업종과 다를 수 있습니다.</p>
 <div class="iot" id="iot"><h3>집에 들어오는 길부터 편하게</h3><div><p><b>얼굴로 여는 공동현관</b>짐이 많아도 문이 열리고 엘리베이터가 내려와요.</p><p><b>주차 자리 알림</b>빈자리를 휴대폰으로 알려주고, 세워둔 곳은 월패드에서 찾아요.</p><p><b>휴대폰으로 집 관리</b>조명과 난방, 환기를 밖에서도 켜고 꺼요.</p><p><b>무인택배함</b>집에 없어도 택배를 안전하게 받아요.</p></div><p class="fine">일부는 옵션이거나 시공 때 바뀔 수 있습니다.</p></div></section>
 <section class="reveal over" id="over"><small class="no" data-t="OVERVIEW"></small><h2>사업개요</h2><dl><div><dt>위치</dt><dd>광주 서구 화정동 23-26, 23-27 일원</dd></div><div><dt>규모</dt><dd>지하 4층 ~ 지상 39층</dd></div><div><dt>아파트</dt><dd>705세대</dd></div><div><dt>오피스텔</dt><dd>142실 (전용 69㎡ 92실, 79㎡ 50실)</dd></div><div><dt>단지 내 상가</dt><dd>62호실 (1블록 49, 2블록 13)</dd></div><div><dt>입주</dt><dd>2027년 2월 예정</dd></div><div><dt>시행</dt><dd>IPARK아이앤콘스</dd></div><div><dt>시공</dt><dd>IPARK현대산업개발</dd></div></dl></section>
+</details>
 <section class="pair faq reveal"><div><small class="no" data-t="GUIDE"></small><h2>방문 전에<br>궁금하신 점</h2><a class="link" href="tel:16681415">분양 상담　1668-1415 ↗</a></div><div id="questions"></div></section>
-<div class="dark" id="visit"><section class="pair"><div><small class="no" data-t="RESERVATION"></small><h2>보고 싶은 공간을<br>직접 확인하세요.</h2><p id="visitText"></p><a class="number" href="tel:16681415">1668-1415</a><p>방문 희망 시간을 남겨주시면 담당자가<br>위치와 일정을 확인해 연락드립니다.</p></div>
+<div class="dark" id="visit"><section class="pair"><div><small class="no" data-t="RESERVATION"></small><h2>보고 싶은 공간을<br>직접 확인하세요.</h2><p id="visitText"></p><a class="number" href="tel:16681415">1668-1415</a><p>날짜는 지금 안 정하셔도 돼요.<br>담당자와 통화하면서 정해요.</p></div>
 <form id="booking" action="https://api.web3forms.com/submit" method="post">
 <input type="hidden" name="access_key" value="bc96f4bf-5b72-4f20-a7e8-e849ee749e34"><input type="hidden" name="from_name" value="광주 센테니얼 아이파크"><input type="hidden" name="subject" id="subject"><input type="hidden" name="본 곳" id="seen"><input type="hidden" name="이벤트" id="evf" value="없음"><input type="checkbox" name="botcheck" hidden tabindex="-1">
-<div class="fields"><label>성함<input name="성함" required maxlength="30" pattern=".*\S.*" autocomplete="name" placeholder="이름 입력"></label><label>연락처<input type="tel" name="연락처" required autocomplete="tel" placeholder="010-0000-0000" pattern="01[016789][ \-]?[0-9]{3,4}[ \-]?[0-9]{4}" title="휴대폰 번호를 입력해 주세요"></label><label class="full">관심 상품<select id="interest" name="관심상품"></select></label><label>방문 희망일<input id="date" type="date" name="방문희망일" required></label><label>희망 시간<select name="희망시간" required id="time"></select></label></div>
-<details><summary>개인정보 수집·이용 및 전송 안내</summary>광주 센테니얼 아이파크 분양 상담 담당자가 방문예약과 상담 연락을 위해 성함, 전화번호, 관심 상품, 방문 희망 일시를 수집합니다. 동의 후 제출하면 <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>를 통해 담당자 이메일로 전송되고 담당자의 구글 시트(Google)에 보관되며, 상담을 위해 해당 현장 담당자에게 전달될 수 있습니다. 상담 목적 달성 후 파기합니다. 동의를 거부할 수 있으며 온라인 신청 대신 전화 상담이 가능합니다.</details>
-<label class="check"><input type="checkbox" required name="개인정보동의" value="동의"> [필수] 개인정보 수집·이용 및 전송에 동의합니다.</label><button class="gold" id="send">방문예약 신청하기　↗</button><p id="result" role="status"></p></form></section></div>
-</main><section class="more"><h2>다른 단지도<br>같이 비교해 보세요</h2><p>광주 5개 구의 분양, 전세, 단지 상가를 지도에서 한 번에 볼 수 있어요. 예산과 평수로도 찾아드려요.</p><a href="../index.html">광주 분양 지도 보기 →</a></section><footer>광주 센테니얼 아이파크　 |　 분양 상담 안내　 |　 광주광역시 서구 화정동 일원<br>공급 가능 호실과 최종 계약 조건은 상담 시 확인해 주세요. 본 페이지는 분양 상담용으로 시공사 공식 홈페이지와 구분됩니다.</footer>
-<div class="dock"><a href="tel:16681415">☎ 1668-1415</a><a class="gold" href="#visit">방문예약 ↗</a><a class="dm" href="../index.html">분양 지도</a></div>
-<style>#done{width:min(92vw,430px);max-height:90vh;box-sizing:border-box;border:0;border-radius:20px;padding:26px 22px 20px;background:#fff;color:#182b38;font-family:inherit;word-break:keep-all;overflow:auto}#done::backdrop{background:rgba(10,22,24,.65)}#done .ok{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:#1b4a3f;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;line-height:1}#done h2{font-weight:700;font-size:23px;line-height:1.3;margin:0;text-align:center;color:#182b38;letter-spacing:-.02em}#done>p{font-size:16px;line-height:1.5;margin:8px 0 16px;text-align:center;color:#46555f}#done dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px 16px;margin:0 0 14px;padding:16px;border-radius:14px;background:#f5f2e8}#done dt{font-size:15px;color:#5d6a72;white-space:nowrap}#done dd{margin:0;font-size:17px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}#done .nt{font-size:14.5px;margin:0 0 16px}#done button,#done a{display:grid;place-content:center;box-sizing:border-box;width:100%;min-height:52px;border-radius:12px;font:inherit;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}#done button{border:0;background:#1b4a3f;color:#fff}#done a{margin-top:8px;border:1.5px solid #1b4a3f;background:#fff;color:#1b4a3f}#done :focus-visible{outline:3px solid #d9a441;outline-offset:2px}</style><dialog id="done" aria-labelledby="doneh"><div class="ok" aria-hidden="true">✓</div><h2 id="doneh">방문예약이 접수되었습니다</h2><p>적어주신 내용이 맞는지 확인해 주세요.</p><dl></dl><p class="nt">담당자가 연락드린 뒤 방문이 확정됩니다.</p><button type="button">맞아요, 확인했어요</button><a href="tel:16681415">내용이 틀려요 (전화 1668-1415)</a></dialog>
+<div class="fields"><label>성함<input name="성함" required maxlength="30" pattern=".*\S.*" autocomplete="name" placeholder="이름 입력"></label><label>연락처<input type="tel" name="연락처" required autocomplete="tel" placeholder="010-0000-0000" pattern="01[016789][ \-]?[0-9]{3,4}[ \-]?[0-9]{4}" title="휴대폰 번호를 입력해 주세요"></label><label class="full">관심 상품<select id="interest" name="관심상품"></select></label><fieldset class="full days"><legend>방문하기 편한 날</legend><label><input type="radio" name="방문희망일" value="평일"><span>평일</span></label><label><input type="radio" name="방문희망일" value="주말"><span>주말</span></label><label><input type="radio" name="방문희망일" value="통화하면서 정하기" checked><span>아직 몰라요</span></label></fieldset></div>
+<details><summary>개인정보 수집·이용 및 전송 안내</summary>광주 센테니얼 아이파크 분양 상담 담당자가 방문예약과 상담 연락을 위해 성함, 전화번호, 관심 상품, 방문하기 편한 날을 수집합니다. 동의 후 제출하면 <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>를 통해 담당자 이메일로 전송되고 담당자의 구글 시트(Google)에 보관되며, 상담을 위해 해당 현장 담당자에게 전달될 수 있습니다. 상담 목적 달성 후 파기합니다. 동의를 거부할 수 있으며 온라인 신청 대신 전화 상담이 가능합니다.</details>
+<label class="check"><input type="checkbox" required name="개인정보동의" value="동의"> [필수] 개인정보 수집·이용 및 전송에 동의합니다.</label><button class="gold" id="send">상담·방문 신청하기</button><p id="result" role="status"></p></form></section></div>
+</main><p class="more2"><a href="https://xn--q20b02d70ltli.com/">광주 다른 단지도 지도에서 보기 →</a></p><footer>광주 센테니얼 아이파크　 |　 분양 상담 안내　 |　 광주광역시 서구 화정동 일원<br>공급 가능 호실과 최종 계약 조건은 상담 시 확인해 주세요. 본 페이지는 분양 상담용으로 시공사 공식 홈페이지와 구분됩니다.</footer>
+<div class="dock"><a href="tel:16681415">☎ 1668-1415</a><a class="gold" id="dq" href="#quick">번호 남기기</a></div>
+<style>#done{width:min(92vw,430px);max-height:90vh;box-sizing:border-box;border:0;border-radius:20px;padding:26px 22px 20px;background:#fff;color:#182b38;font-family:inherit;word-break:keep-all;overflow:auto}#done::backdrop{background:rgba(10,22,24,.65)}#done .ok{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:#1b4a3f;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;line-height:1}#done h2{font-weight:700;font-size:23px;line-height:1.3;margin:0;text-align:center;color:#182b38;letter-spacing:-.02em}#done>p{font-size:16px;line-height:1.5;margin:8px 0 16px;text-align:center;color:#46555f}#done dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px 16px;margin:0 0 14px;padding:16px;border-radius:14px;background:#f5f2e8}#done dt{font-size:15px;color:#5d6a72;white-space:nowrap}#done dd{margin:0;font-size:17px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}#done .nt{font-size:14.5px;margin:0 0 16px}#done button,#done a{display:grid;place-content:center;box-sizing:border-box;width:100%;min-height:52px;border-radius:12px;font:inherit;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}#done button{border:0;background:#1b4a3f;color:#fff}#done a{margin-top:8px;border:1.5px solid #1b4a3f;background:#fff;color:#1b4a3f}#done :focus-visible{outline:3px solid #d9a441;outline-offset:2px}</style><dialog id="done" aria-labelledby="doneh"><div class="ok" aria-hidden="true">✓</div><h2 id="doneh">신청됐어요</h2><p>담당자가 곧 전화드릴게요.<br>방문 날짜는 그때 정하시면 돼요.</p><button type="button">확인</button><a href="https://map.naver.com/p/directions/-/14124150.645,4185495.769,광주%20센테니얼%20아이파크%20현장,,SIMPLE_POI/-/car?c=14124150.645,4185495.769,17,0,0,0,dh" target="_blank" rel="noopener">현장 오시는 길</a></dialog>
 <dialog id="modal"><button id="close" aria-label="닫기">×</button><img id="large" alt="확대 이미지"></dialog>
-<script src="../site.js"></script><script>window.SITE=window.SITE||{from:'',chat:'',friend:'',track(){},page(){}}</script><script>SITE.page("아이파크 홈페이지","/ipark/");if(SITE.chat){const d=document.querySelector(".dock");d.classList.add("d4");d.children[0].textContent="전화";d.children[1].textContent="방문예약";d.children[2].textContent="지도";d.children[0].insertAdjacentHTML("afterend",`<a class="dk" href="${SITE.chat}" target="_blank" rel="noopener">카톡</a>`);d.querySelector(".dk").onclick=e=>{e.preventDefault();const S=location.hash.startsWith("#shop");SITE.ask((S?["[아이파크 상가 문의]","단지: 센테니얼 아이파크 상가","위치: 서구 화정동","상가: 1·2층 62호실, 1억 3천만원대~6억 3천만원대"]:["[아이파크 문의]","단지: 센테니얼 아이파크 오피스텔","위치: 서구 화정동","평형: 전용 21·24평 (전용 69·79㎡)","입주: 2027년 2월 예정","가격: 2억 7천만원대~3억 7천만원대"]).concat(SITE.from?["본 곳: "+SITE.from]:[],"",(S?"이 상가":"이 오피스텔")+" 보고 연락드려요. 상담 부탁드립니다.").join("\n"))}}</script><script>const assets={"53": "img/p3.jpg", "922": "img/p4.jpg", "v717": "img/p5.jpg", "v771": "img/p2.jpg", "763": "img/p6.jpg", "v663": "img/p7.jpg", "6": "img/p8.jpg", "v129": "img/p9.jpg", "v841": "img/p10.jpg", "v555": "img/p11.jpg", "764": "img/m12.png", "v609": "img/p13.jpg", "v825": "img/p14.jpg", "923": "img/m15.png", "v844": "img/p16.jpg", "area": "img/p1.jpg", "lawn": "img/lawn.jpg", "fit": "img/fit.jpg", "roof": "img/roof.jpg", "open": "img/open.jpg", "plaza": "img/plaza.jpg", "garden": "img/garden.jpg"};
+<script src="../site.js"></script><script>window.SITE=window.SITE||{from:'',chat:'',friend:'',track(){},page(){}}</script><script>SITE.page("아이파크 홈페이지","/ipark/");if(SITE.chat){const d=document.querySelector(".dock");d.children[0].textContent="전화";d.children[0].insertAdjacentHTML("afterend",`<a class="dk" href="${SITE.chat}" target="_blank" rel="noopener">카톡</a>`);d.querySelector(".dk").onclick=e=>{e.preventDefault();const S=location.hash.startsWith("#shop");SITE.ask((S?["[아이파크 상가 문의]","단지: 센테니얼 아이파크 상가","위치: 서구 화정동","상가: 1·2층 62호실, 1억 3천만원대~6억 3천만원대"]:["[아이파크 문의]","단지: 센테니얼 아이파크 오피스텔","위치: 서구 화정동","평형: 전용 21·24평 (전용 69·79㎡)","입주: 2027년 2월 예정","가격: 2억 7천만원대~3억 7천만원대"]).concat(SITE.from?["본 곳: "+SITE.from]:[],"",(S?"이 상가":"이 오피스텔")+" 보고 연락드려요. 상담 부탁드립니다.").join("\n"))}}</script><script>const assets={"53": "img/p3.jpg", "922": "img/p4.jpg", "v717": "img/p5.jpg", "v771": "img/p2.jpg", "763": "img/p6.jpg", "v663": "img/p7.jpg", "6": "img/p8.jpg", "v129": "img/p9.jpg", "v841": "img/p10.jpg", "v555": "img/p11.jpg", "764": "img/m12.png", "v609": "img/p13.jpg", "v825": "img/p14.jpg", "923": "img/m15.png", "v844": "img/p16.jpg", "area": "img/p1.jpg", "lawn": "img/lawn.jpg", "fit": "img/fit.jpg", "roof": "img/roof.jpg", "open": "img/open.jpg", "plaza": "img/plaza.jpg", "garden": "img/garden.jpg"};
 const groups=[["28.1~91.7㎡", "2억원대~6억 3천만원대"], ["34.5~100.3㎡", "1억 3천만원대~4억원대"], ["27.4~73.0㎡", "1억 7천만원대~4억 9천만원대"]],prices=[["2억 7천만원대", "3억 2천만원대"], ["3억 4천만원대", "3억 7천만원대"]];
 const $=id=>document.getElementById(id),put=(id,s)=>$(id).innerHTML=s,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 let retail=false,paused=reduce,pos=0,timer,images,items
@@ -138,10 +155,10 @@ const storeStory=['우리 가게의 첫 단골을<br><em>단지 안에서</em>',
 function play(n){
  const changed=n!==pos
  pos=(n+images.length)%images.length
- const [headline,detail]=retail?storeStory:stories[pos]
+ const [headline,detail]=retail?storeStory:stories[0]
  put('brand',retail?'CENTENNIAL　/　RETAIL':'광주 센테니얼 아이파크　|　오피스텔 69·79㎡<br>2027년 2월 입주 예정')
  put('title',headline);put('sub',detail)
- if(changed&&!retail&&!reduce)for(const id of ['title','sub'])$(id).animate?.([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:750,easing:'ease-out'})
+ if(0)for(const id of ['title','sub'])$(id).animate?.([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:750,easing:'ease-out'})
  Array.from($('slides').children).forEach((img,i)=>img.classList.toggle('active',i===pos))
  put('count','0'+(pos+1)+' / 0'+images.length);put('caption',images[pos][1])
  clearTimeout(timer);if(!paused)timer=setTimeout(()=>play(pos+1),6600)
@@ -168,7 +185,7 @@ function choose(i){
  rows=[['전용면적',i?'79.82㎡ · 24.15평':'69.98㎡ · 21.17평'],['공간 구성','침실 2개 · 욕실 '+(i?2:1)+'개'],['분양가',prices[i].join(' ~ ')]]
  }
  $('visual').className=mask?'plan':'';$('visual').style.setProperty('--mask',mask||'none');$('visual').src=assets[src];$('visual').alt=heading+' 도면';$('expand').onclick=()=>zoom(assets[src],mask)
- put('spec','<h3>'+heading+'</h3><p>'+desc+'</p>'+rows.map(([a,b])=>'<div><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<a id="bookType" class="gold" href="#visit">이 상품 방문예약 ↗</a>')
+ put('spec','<h3>'+heading+'</h3><p>'+desc+'</p>'+rows.map(([a,b])=>'<div><span>'+a+'</span><b>'+b+'</b></div>').join('')+'<a id="bookType" class="gold" href="#visit">이 평면으로 상담 받기</a>')
  $('bookType').onclick=()=>{$('interest').selectedIndex=i+1}
 }
 const today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10)
@@ -179,10 +196,8 @@ function campaign(day=today()){
  $('opening').hidden=retail
  put('opening',retail?'':(dateText?'<strong>'+dateText+'</strong>':'')+'<span>선착순 옵션 무상 · 동·호수 지정</span>')
  put('reserveLink',!retail&&early?'오픈 사전예약　↗':'방문예약 신청　↗')
- put('qt',(retail?'남은 상가 호실과 가격을':'남은 호실과 가격을')+' 알려드려요. 이름은 안 적으셔도 돼요.')
+ put('qt',(retail?'남은 상가 호실과 가격을':'남은 호실과 가격을')+' 전화로 알려드려요')
  put('visitText',retail?'단지 내 상가 ㅣ 블록별 위치와 입점 상담':'오피스텔 ㅣ '+(dateText?dateText+'<br>':'')+'선착순 옵션 무상 · 동·호수 지정<br>무상 옵션 품목과 조건은 상담 때 안내해 드려요.<br>방문예약만으로 호실이 확보되지는 않습니다.')
- $('date').min=!retail&&early?launch:day
- if($('date').value&&$('date').value<$('date').min)$('date').value=''
 }
 const X=x=>((x-70)/12.2).toFixed(1)+'%',Y=y=>((y-170)/6).toFixed(1)+'%'
 document.querySelectorAll('.room button').forEach(b=>b.onclick=()=>zoom(b.dataset.s))
@@ -224,7 +239,7 @@ function show(s){
  put('jump',[['place5','위치'],['types',s?'층별 도면':'평면도'],...(s?[]:[['inside','내부 사진']]),['siteplan','단지 배치도'],['facil','단지 시설'],['over','사업개요'],['visit','방문예약']].map(([i,n])=>'<a href="#'+i+'">'+n+'</a>').join(''))
  document.querySelectorAll('#jump a').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href').slice(1)).scrollIntoView({behavior:reduce?'auto':'smooth'})})
  $('inside').hidden=s;$('iot').hidden=s;plan(s)
- let k=0;document.querySelectorAll('.no').forEach(e=>{if(!e.closest('[hidden]'))e.textContent='0'+(++k)+'　 /　 '+e.dataset.t})
+ let k=0;document.querySelectorAll('.no').forEach(e=>{if(!e.closest('[hidden],#fold'))e.textContent='0'+(++k)+'　 /　 '+e.dataset.t})
  put('questions',(s?[['권리금 없이 시작할 수 있나요?','기존 영업장을 인수하지 않는 첫 입점 호실을 문의해 주세요. 권리금 유무와 인테리어·시설 비용은 계약 조건에 따라 별도 확인해야 합니다.'],['음식점 입점도 가능한가요?','희망 업종을 알려주시면 해당 호실의 급배수, 배기 시설과 업종 제한 확인이 필요한 부분을 안내합니다.'],['방문 전에 어떤 준비를 하면 좋을까요?','희망 업종과 필요한 전용면적, 예산을 정해두시면 후보 점포의 위치와 분양가를 비교하기 좋습니다.']]:[['2억원대 호실은 어디인가요?','전용 69㎡ 타입 일부 호실입니다. 층과 호수에 따라 가격이 다르며 계약 가능 여부는 달라질 수 있습니다.'],['임대 목적이라면 무엇을 비교할까요?','인근 투룸의 실제 전월세 계약 사례와 관리비, 주차 조건을 비교해 보세요. 임대료와 향후 매매가격은 보장되지 않습니다.'],['방문하면 어떤 내용을 상담할 수 있나요?','두 타입의 방 배치와 수납 공간, 층별 가격 차이, 계약금과 잔금 일정 등 궁금한 조건을 중심으로 상담합니다.']]).map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join(''))
  campaign()
  put('interest',[s?'아이파크 상가 전체':'오피스텔 전체 상담',...items.map(t=>(s?'상가 ':'오피스텔 ')+t),'오피스텔과 상가 함께 상담'].map(t=>'<option>'+t+'</option>').join(''))
@@ -265,8 +280,11 @@ let campaignDay=today()
 function refreshDay(){const d=today();if(d!==campaignDay){campaignDay=d;campaign(d)}}
 setInterval(refreshDay,15000)
 document.addEventListener('visibilitychange',refreshDay)
-put('time','<option value="">시간 선택</option>'+Array.from({length:9},(_,i)=>'<option>'+(10+i)+':00</option>').join(''))
+0&&put('time','<option value="">시간 선택</option>'+Array.from({length:9},(_,i)=>'<option>'+(10+i)+':00</option>').join(''))
 /* 번호만 남기기: 방문예약과 같은 메일·구글 시트로 갑니다. 성함 칸에 '번호만 남김'이라고 적힙니다 */
+$('qmore').onclick=()=>{const p=$('qinfo');p.hidden=!p.hidden;put('qmore',p.hidden?'보기':'접기');$('qmore').setAttribute('aria-expanded',String(!p.hidden))}
+$('dq').onclick=e=>{e.preventDefault();innerWidth>800?$('quick').scrollIntoView():scrollTo({top:0,behavior:reduce?'auto':'smooth'});$('qtel').focus({preventScroll:true})}
+$('fold').addEventListener('toggle',()=>mark())
 $('qf').onsubmit=async e=>{
  e.preventDefault()
  if($('qbot').checked)return
@@ -280,22 +298,16 @@ $('qf').onsubmit=async e=>{
   fetch($('booking').action,{method:'POST',body:JSON.stringify(mail),headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(20000)}).then(ok),
   fetch(SHEET,{method:'POST',body:JSON.stringify({...row,'현장':shop?'아이파크 상가':'아이파크 오피스텔'}),signal:AbortSignal.timeout(20000)}).then(ok)])
  if(sent.every(x=>x.status==='rejected'))throw Error()
- $('qf').reset();SITE.track('번호남기기_신청');put('qr','접수됐어요. 확인하고 연락드릴게요.')
+ $('qf').reset();SITE.track('번호남기기_신청');put('qr','신청됐어요. 곧 전화드릴게요.');doneBox()
  }catch{put('qr','접수됐는지 확인할 수 없어요. <a href="tel:16681415">1668-1415</a>로 전화해 주세요.')}
  finally{$('qs').disabled=false}
 }
 const SHEET='https://script.google.com/macros/s/AKfycbyl0tk7AV7c7fY2IRvF9f4mKGIOss0lNsu8b-vUTRiVCta6N37BwNeM9zzwzZzb4HBT/exec'
-function doneBox(d){
- const v=new Date(d['방문희망일']+'T00:00:00Z'),day=(v.getUTCMonth()+1)+'월 '+v.getUTCDate()+'일 ('+'일월화수목금토'[v.getUTCDay()]+') '+d['희망시간']
- const tel=d['연락처'].replace(/\D/g,'').replace(/^(\d{3})(\d{3,4})(\d{4})$/,'$1-$2-$3'),dl=$('done').querySelector('dl')
- dl.replaceChildren(...[['성함',d['성함'].trim()],['연락처',tel],['관심 상품',d['관심상품']],['방문 희망',day]].flatMap(([k,x])=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=x;return [a,b]}))
- $('done').showModal()
-}
+function doneBox(){$('done').showModal()}
 $('done').querySelector('button').onclick=()=>$('done').close()
 $('done').onclick=e=>{if(e.target===$('done'))$('done').close()}
 $('booking').onsubmit=async e=>{
  e.preventDefault()
- if(Date.parse($('date').value+'T'+$('time').value+':00+09:00')<=Date.now()){put('result','현재 이후의 방문 시간을 선택해 주세요.');return}
  const form=e.currentTarget
  $('subject').value='[광주 센테니얼 아이파크] '+(retail?'상가':'오피스텔')+' 방문예약 · '+$('interest').value
  $('seen').value=SITE.from||'경로 모름(검색·주소 직접 입력)'
@@ -309,7 +321,7 @@ $('booking').onsubmit=async e=>{
   fetch(form.action,{method:'POST',body:JSON.stringify(all),headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(20000)}).then(ok),
   fetch(SHEET,{method:'POST',body:JSON.stringify(row),signal:AbortSignal.timeout(20000)}).then(ok)])
  if(sent.every(x=>x.status==='rejected'))throw Error()
- form.reset();SITE.track('방문예약_신청');put('result','예약 신청이 접수되었습니다. 담당자 연락 후 방문이 확정됩니다.');doneBox(all)
+ form.reset();SITE.track('방문예약_신청');put('result','신청됐어요. 곧 전화드릴게요.');doneBox()
  }catch{put('result','접수 여부를 확인할 수 없습니다. 1668-1415로 문의해 주세요.')}
  finally{$('send').disabled=false}
 }
